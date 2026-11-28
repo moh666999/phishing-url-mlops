@@ -1,3 +1,7 @@
+## Disclaimer
+
+Disclaimer: This project is provided for educational purposes only. Use it only on systems you own or have explicit written authorization to test. The author assumes no liability for any misuse or damage arising from the use of this software.
+
 # URL Risk API
 
 A phishing URL classifier served as a real HTTP service: trained model, FastAPI endpoints, a Docker image that trains its own artifact at build time, a test suite, and a GitHub Actions pipeline that lints, tests, trains, builds, smoke-tests the running container, and publishes the image to GHCR on every merge to `main`.
