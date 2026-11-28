@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+data/full_urls.csv
+data/PhiUSIIL_Phishing_URL_Dataset.csv
+data/faizann24_urls.csv
+.DS_Store
+models/

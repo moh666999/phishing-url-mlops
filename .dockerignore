@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+*.egg-info
+tests
+models
+data/full_urls.csv
+data/PhiUSIIL_Phishing_URL_Dataset.csv
+data/faizann24_urls.csv
+README.md
