@@ -15,13 +15,13 @@ data/sample_urls.csv  (url,label)
         |
         v
 urlrisk.train         25 lexical features, HistGradientBoosting, 80/20 split
-        |             writes the artifact: estimator + feature order + threshold + metrics
+        |             writes estimator + feature order + threshold + metrics
         v
 models/model.joblib
         |
         v
-urlrisk.service       FastAPI  ->  GET /health, GET /model
-        |                       ->  POST /predict, POST /predict/batch
+urlrisk.service       FastAPI: /health, /model, /predict, /predict/batch
+        |
         v
 Docker image          build stage trains, runtime stage serves as non-root
         |
