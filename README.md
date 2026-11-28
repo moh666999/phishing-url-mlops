@@ -11,15 +11,15 @@ Scores a URL in about a millisecond from the URL string alone: no page fetch, no
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["data/sample_urls.csv<br/>url,label"] --> B["urlrisk.train<br/>25 lexical features<br/>HistGradientBoosting"]
     B --> C["models/model.joblib<br/>model + feature order<br/>+ threshold + metrics"]
     C --> D["urlrisk.service<br/>FastAPI"]
-    D --> E["GET /health<br/>GET /model"]
-    D --> F["POST /predict<br/>POST /predict/batch"]
-    D --> G["Docker image<br/>(build stage trains,<br/>runtime stage serves)"]
-    G --> H["GitHub Actions<br/>lint > test > train > build+smoke > publish"]
-    H --> I["ghcr.io/moh666999/phishing-url-mlops:latest"]
+    D --> E["/health<br/>/model"]
+    D --> F["/predict<br/>/predict/batch"]
+    C --> G["Docker image<br/>build stage trains,<br/>runtime stage serves"]
+    G --> H["GitHub Actions<br/>lint > test > train<br/>> build + smoke > publish"]
+    H --> I["ghcr.io/moh666999/<br/>phishing-url-mlops:latest"]
 ```
 
 The artifact is the contract between training and serving. It holds the fitted estimator, the exact feature order it was trained on, the decision threshold and the evaluation metrics. The API loads that one file, so a feature added in training cannot silently break scoring: the service reads the feature order from the artifact instead of hard-coding it.
